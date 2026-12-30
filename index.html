@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bengkel Ukur</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFmNWE0OCIvPjxwYXRoIGQ9Ik01LjUwMCAxMi41MDB2NWE3IDcgMCAwIDAgMTQgMHYtNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmN2Y3IiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNNCAxMWg2TTE0IDExaDYiIHN0cm9rZT0iI2Y0ZjdmNyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTIwIDYuNTAwaDl2OWgtOXoiIGZpbGw9IiNmMmIyMWIiLz48L3N2Zz4K">
+<meta name="author" content="Muhammad Faisal Abror">
+<meta name="description" content="Latihan memakai alat ukur teknik mesin: penggaris, meteran, jangka sorong, mikrometer, busur bilah, feeler gauge, dan dial indicator.">
 <style>
 :root{--latar:#1b2226;--panel:#252e33;--garis:#3c484f;--teks:#eef2f3;--redup:#a9b6bb;--kuning:#f2b21b;--baik:#7fd6a0;--buruk:#ff9a85;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -61,6 +64,11 @@ td:nth-child(n+3){white-space:nowrap}#ganti{white-space:nowrap}.modekuis.pakai #
 #pesan.pandu{background:#33424a;border-radius:6px;padding:10px 12px;white-space:pre-line}
 .sorot{outline:3px solid #fff;outline-offset:2px;border-radius:6px}#kaca.sorot{outline-offset:-3px;border-radius:0}@media (prefers-reduced-motion:no-preference){.sorot,#periksaNol.ajak{animation:denyut 1.3s ease-in-out infinite}}@keyframes denyut{50%{outline-color:#ffffff40;filter:brightness(1.12)}}
 #menu .tipis{padding:8px 16px;min-height:40px}#latihLagi{margin:6px 0 0;padding-left:20px}
+#menu .tombolsuara,.tombolsuara{margin-top:0}#layarJeda .tombolsuara{margin-top:12px}#menu .tombolsuara button,.tombolsuara button{display:block;padding:4px 12px;min-height:36px;font-size:14px}.tombolsuara [aria-pressed=true]{background:#36434a;color:var(--teks);border-color:var(--kuning);font-weight:400}.tombolsuara [aria-pressed=false]{color:var(--redup)}
+#menu #bukaTentang{margin:auto 0 0 auto;background:#252e33d9;font-size:16px;padding:8px 14px;flex:none}#menu #bukaTentang span{font-size:14px}
+#tentang{border:0;border-radius:10px;padding:24px;width:min(580px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;background:var(--panel);color:var(--teks)}#tentang::backdrop{background:#12181bdd}#tentang h1{margin:0 0 12px}#tentang p{margin:0 0 12px;line-height:1.55}
+#tentang dl{margin:18px 0;padding-top:16px;border-top:1px solid var(--garis);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}#tentang dt{color:var(--redup)}#tentang dd{margin:0}#tentang dd span{display:block;color:var(--redup);font-size:15px}
+@media (max-width:760px){#menu{flex-direction:column;align-items:stretch}#menu #bukaTentang{margin:12px 0 0;width:min(430px,100%)}}
 #kelas{position:fixed;inset:0;background:#12181bdd;display:grid;place-items:center;padding:16px;overflow:auto}
 #kelas>div{background:var(--panel);border-radius:10px;padding:22px;width:min(460px,100%);display:flex;flex-direction:column;gap:12px}#kelas>div:has([data-hal=pantau]:not([hidden])){width:min(820px,100%)}
 #kelas form,[data-hal]{display:flex;flex-direction:column;gap:12px}#kelas .baris{margin:0}#akunKelas{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--redup);border-bottom:1px solid var(--garis);padding-bottom:10px;overflow-wrap:anywhere}
@@ -112,13 +120,19 @@ td:nth-child(n+3){white-space:nowrap}#ganti{white-space:nowrap}.modekuis.pakai #
  <div class="gulung"><table><thead><tr><th>Benda</th><th>Alat</th><th>Jawaban</th><th>Sebenarnya</th><th>Waktu</th><th>Nilai</th></tr></thead><tbody id="baris"></tbody></table></div>
  <div id="perluLatih"><b>Yang perlu dilatih lagi</b><ul id="latihLagi"></ul></div>
  <div class="baris"><button id="ulang" type="button">Main lagi</button><button id="keMenu" type="button">Ke menu</button></div></div></div>
-<div id="layarJeda" hidden><div><h1 id="judulJeda"></h1><p id="isiJeda"></p><div class="baris"><button id="lanjutJeda" type="button">Lanjut</button><button id="ulangJeda" type="button">Ulang dari awal</button><button id="keluarJeda" type="button">Keluar ke menu</button></div></div></div>
+<div id="layarJeda" hidden><div><h1 id="judulJeda"></h1><p id="isiJeda"></p><div class="baris"><button id="lanjutJeda" type="button">Lanjut</button><button id="ulangJeda" type="button">Ulang dari awal</button><button id="keluarJeda" type="button">Keluar ke menu</button></div><div class="baris tombolsuara"><button type="button" data-suara="suara"></button><button type="button" data-suara="musik"></button></div><p style="margin-top:10px;font-size:14px;color:var(--redup)">Tombol M mematikan atau menyalakan suara.</p></div></div>
 <div id="menu" hidden><div><h1>Bengkel Ukur</h1><p>Pilih alat yang tepat, ukur dengan teliti, lalu baca skalanya.</p>
  <button id="mulaiLatihan" type="button"><b>Latihan</b><span>Ada petunjuk di tiap langkah dan pembahasan jawaban</span></button>
  <button id="mulaiKuis" type="button"><b>Kuis</b><span>Tanpa petunjuk, urutan diacak, waktu dihitung</span></button>
  <button id="mulaiKelas" type="button"><b>Kuis kelas</b><span>Masuk dengan akun Google, nilai dikirim ke dosen</span></button>
  <button id="mulaiPandu" type="button" class="tipis">Lihat contoh terpandu</button>
- <label id="pilihNol"><input id="pakaiNol" type="checkbox" checked><span>Jangka sorong dan mikrometer bisa tidak tepat di nol</span></label></div></div>
+ <label id="pilihNol"><input id="pakaiNol" type="checkbox" checked><span>Jangka sorong dan mikrometer bisa tidak tepat di nol</span></label><div class="baris tombolsuara"><button type="button" data-suara="suara"></button><button type="button" data-suara="musik"></button></div></div><button id="bukaTentang" type="button">Tentang game ini<span>Dibuat oleh Muhammad Faisal Abror</span></button></div>
+<dialog id="tentang" aria-labelledby="judulTentang"><h1 id="judulTentang" tabindex="-1" autofocus style="outline:none">Tentang Bengkel Ukur</h1>
+<p>Waktu kuliah S1, saya baru bisa memakai alat-alat ukur ini saat berada di lab. Untuk punya sendiri juga berat, karena beberapa alatnya sangat mahal kalau dibeli perorangan.</p>
+<p>Dari situ saya berpikir, bagaimana caranya mahasiswa tetap bisa belajar dan mengenal alat yang sering dipakai di Teknik Mesin, walaupun tidak sedang di lab. Apalagi kalau terjadi keadaan seperti pandemi Covid-19 beberapa tahun lalu, ketika mahasiswa dan dosen harus berada di rumah.</p>
+<p>Harapan saya, aplikasi ini membantu mahasiswa mempelajari alat ukur, menjadi alat ajar, dan berguna bagi siapa pun yang ingin belajar.</p>
+<dl><dt>Ide</dt><dd>Muhammad Faisal Abror<span>Dosen Teknologi Rekayasa Mesin Industri Perkebunan (TRMIP), Politeknik LPP Yogyakarta</span></dd><dt>Pembuatan</dt><dd>Dikerjakan dengan bantuan AI</dd></dl>
+<form method="dialog"><button class="utama" style="background:var(--kuning);color:#1b1600;border-color:var(--kuning);font-weight:600">Tutup</button></form></dialog>
 <div id="kelas" hidden><div>
  <div id="akunKelas" hidden><span id="namaAkun"></span><button id="keluarAkun" type="button">Keluar</button></div>
  <div data-hal="masuk"><h1>Kuis kelas</h1><p>Masuk dengan akun Google supaya nilaimu tercatat atas namamu.</p><button id="masukGoogle" type="button" class="kuning">Masuk dengan Google</button><button type="button" data-tutupkelas>Ke menu</button></div>
@@ -5415,6 +5429,7 @@ const ATUR = {
            gelapSejuk: [-0.012, 0.002, 0.016], terangHangat: [0.022, 0.006, -0.020], kontras: 0.14, jenuh: 1.06,
            vinyet: 0.30, bintik: 0.016 },
   efek: { debu: 240, kuatDebu: 0.8, laju: 30, tidur: 60 },   // jumlah debu, terangnya, gambar per detik, detik sampai debu berhenti
+  suara: { efek: 0.8, musik: 0.3, lamaAkor: 7 },            // keras efek, keras musik, detik tiap akor
   ketajamanMaks: 2,
   gerakMin: 0.5,           // ketajaman terendah saat alat bergerak, kalau laptop tidak kuat
   jedaTajam: 160,          // milidetik diam sebelum digambar tajam lagi
@@ -6537,19 +6552,19 @@ function mulaiMain(mode, kodeKelas = null) {
   Object.assign(main, { mode, jeda: false, tamat: false, hasil: [], ke: 0, tinggal: 0, urut: mode === 'kuis' ? kocok(u) : u, pakaiNol: el('pakaiNol').checked, nol: {}, cekNol: {}, catat: {}, gagalCatat: 0, pandu: 0 });
   if (main.pakaiNol) for (const a of ['sorong', 'mikro']) main.nol[a] = acakNol(a, mode === 'kuis');
   for (const n of ['menu', 'layarJeda', 'rekap']) el(n).hidden = true;
-  document.body.classList.remove('dimenu'); tulisKirim(); mulaiSoal(main.urut[0]);
+  document.body.classList.remove('dimenu'); tulisKirim(); siapkanSuara(); mulaiSoal(main.urut[0]);
 }
 function keMenu() {
   main.kelas = null; tulisKirim();
   Object.assign(main, { mode: 'menu', jeda: false, tamat: false, nol: {}, cekNol: {}, catat: {}, pandu: 0 }); lepasSemua();
-  el('layarJeda').hidden = el('rekap').hidden = true; el('menu').hidden = false; document.body.classList.add('dimenu'); mulaiSoal(0);
+  el('layarJeda').hidden = el('rekap').hidden = true; el('menu').hidden = false; document.body.classList.add('dimenu'); aturSuara(); mulaiSoal(0);
 }
 /* Latihan benar-benar berhenti saat dijeda. Kuis hanya membuka menu, waktunya tetap jalan. */
 function jeda(ya) {
   if (main.mode === 'menu' || main.tamat || main.jeda === ya) return;
   main.jeda = ya; lepasSemua(); const k = main.mode === 'kuis';
   el('judulJeda').textContent = k ? 'Menu kuis' : 'Dijeda'; el('isiJeda').textContent = k ? 'Waktu kuis tetap berjalan.' : 'Lanjutkan kapan saja.';
-  el('ulangJeda').hidden = k; el('layarJeda').hidden = !ya; if (ya) el('lanjutJeda').focus();
+  el('ulangJeda').hidden = k; el('layarJeda').hidden = !ya; aturSuara(); if (ya) el('lanjutJeda').focus();
 }
 /* Ringkasan satu permainan, siap dikirim ke papan peringkat di langkah berikutnya */
 function paketHasil() {
@@ -6651,6 +6666,7 @@ function kirimJawaban() {
   const s = SOAL[main.no], h = nilaiJawaban(s, main.L, main.K.alat, j, main.waktu, main.mode === 'kuis'), e = main.nol[main.K.alat] || 0;
   h.salahNol = e; [h.sebab, h.ulasan] = kenali(s, h, main.L, main.K.alat, j, e);
   main.hasil.push({ id: s.id, kode: main.K.alat, waktu: main.waktu, judul: s.judul, alat: ALAT[main.K.alat].nama, jenis: s.jenis, jawab: j, benar: main.L, butuh: s.butuh, ...h });
+  bunyi(!h.alatTepat ? 'salah' : h.tepatUkur ? 'tepat' : 'kurang');
   if (h.tepatUkur) efekTepat([0, H + 8, s.jenis === 'dalam' ? -20 : 18], Math.max(0.7, bidik.l / 190));
   main.selesai = true; if (main.kelas) kirimKelas(); document.activeElement.blur(); segarkan(true);
 }
@@ -6696,7 +6712,7 @@ function putaran(ms) {
     if (ms - mutu.mulai > ATUR.cahaya.batasWaktu && mutu.n > ATUR.cahaya.tampilMulai) { tampilkanPasca(pasca.tumpuk); mutu.n = 999; }
     else gambarDunia(1, ++mutu.n);
   }
-  mutu.lalu = gerak; perbaruiPandu(); putarEfek(ms);
+  mutu.lalu = gerak; perbaruiPandu(); pantauSuara(selang / 1000); putarEfek(ms);
   requestAnimationFrame(putaran);
 }
 
@@ -6789,7 +6805,9 @@ function siapkanKendali() {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') { jeda(!main.jeda); return; }
     if (main.jeda && main.mode === 'latihan' && (e.key === 'r' || e.key === 'R')) { el('ulangJeda').click(); return; }
-    if (e.target.tagName === 'INPUT' || !bisaMain()) return;
+    if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return;
+    if ((e.key === 'm' || e.key === 'M') && !e.repeat) { gantiSuara('suara'); return; }
+    if (!bisaMain()) return;
     tahan.halus = e.shiftKey;
     if (e.key === 'ArrowLeft') tahan.arah = -1; else if (e.key === 'ArrowRight') tahan.arah = 1;
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') tahan.ratchet = true;
@@ -6868,7 +6886,7 @@ function tampilkanRekap() {
     for (const x of [h.judul, h.alat + ({ alat: ' (kurang cocok)', nol: ' (nol belum dikoreksi)', tanda: ' (tanda nol terbalik)' }[h.sebab] || ''), jawabanTulis(h), tulis(h.benar, h.jenis, d), jam(h.waktu), h.nilai]) { const c = document.createElement('td'); c.textContent = x; r.append(c); }
     t.append(r);
   }
-  const p = paketHasil(); el('total').textContent = p.nilai; el('lama').textContent = jam(p.waktu);
+  const p = paketHasil(); if (suara.k && suara.k.state === 'running') { mainkanRekap(suara, suara.k.currentTime + 0.15, p.nilai); if (suara.musikNyala) redamMusik(2); } el('total').textContent = p.nilai; el('lama').textContent = jam(p.waktu);
   const N = ATUR.nilai; el('bagianNilai').textContent = 'Ketelitian ' + p.poin[0] + ' dari ' + N.teliti + ', pemilihan alat ' + p.poin[1] + ' dari ' + N.alat + ', kecepatan ' + p.poin[2] + ' dari ' + N.cepat + '.';
   // rekor hanya untuk Kuis, disimpan di peramban ini
   let rekor = ''; if (main.mode === 'kuis') { const l = ambilSimpanan().rekor, baru = !l || p.nilai > l.nilai || p.nilai === l.nilai && p.waktu < l.waktu;
@@ -7103,13 +7121,126 @@ function siapkanKelas() {
   if (new URLSearchParams(location.search).has('kelas')) bukaKelas();
 }
 
+/* =====================================================================
+   BAGIAN 13 - SUARA (semuanya dibuat lewat kode, menyala setelah permainan dimulai)
+   Kiri-kanan mengikuti letak di layar. Musik tidak dimainkan di Kuis kelas, karena satu ruangan memakai banyak laptop.
+   ===================================================================== */
+const suara = { k: null, efek: null, musik: null, gema: null, gesek: null, desis: null, nada: 0, ke: 0, K: null, v: 0, bilah: 0, no: -1, catat: null };
+/* Rangkaian yang sama dipakai di permainan dan di pengujian (OfflineAudioContext) */
+function rakitSuara(k) {
+  const S = { k }, padat = k.createDynamicsCompressor(); padat.threshold.value = -10; padat.ratio.value = 8; padat.attack.value = 0.002; padat.release.value = 0.15; padat.connect(k.destination);
+  S.efek = k.createGain(); S.efek.gain.value = ATUR.suara.efek; S.efek.connect(padat);
+  S.musik = k.createGain(); S.musik.gain.value = 0; S.musik.connect(padat);
+  S.desis = k.createBuffer(1, k.sampleRate * 2, k.sampleRate); const d = S.desis.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  // gema ruangan bengkel: desis yang meluruh, kiri dan kanan berbeda
+  const r = k.createBuffer(2, k.sampleRate * 1.6, k.sampleRate); for (let c = 0; c < 2; c++) { const x = r.getChannelData(c); let l = 0; for (let i = 0; i < x.length; i++) { l += (Math.random() * 2 - 1 - l) * 0.35; x[i] = l * Math.exp(-i / k.sampleRate * 4.2); } }
+  S.gema = k.createConvolver(); S.gema.buffer = r; const g = k.createGain(); g.gain.value = 0.35; S.gema.connect(g); g.connect(padat);
+  // gesekan: desis yang diputar terus, kerasnya mengikuti kecepatan alat
+  const s = k.createBufferSource(); s.buffer = S.desis; s.loop = true; const f = k.createBiquadFilter(); f.type = 'bandpass'; const v = k.createGain(); v.gain.value = 0; const p = k.createStereoPanner(); s.connect(f); f.connect(v); v.connect(p); p.connect(S.efek); s.start();
+  S.gesek = { f, v, p }; return S;
+}
+function meluruh(S, keluar, t, awal, dur, naik = 0.002) { const g = S.k.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(awal, t + naik); g.gain.exponentialRampToValueAtTime(0.0001, t + naik + dur); g.connect(keluar); return g; }
+function denting(S, o, t, f, dur, kuat, jenis = 'sine', akhir = f, naik) { const n = S.k.createOscillator(); n.type = jenis; n.frequency.setValueAtTime(f, t); if (akhir !== f) n.frequency.exponentialRampToValueAtTime(akhir, t + dur); n.connect(meluruh(S, o, t, kuat, dur, naik)); n.start(t); n.stop(t + dur + 0.1); }
+function sentak(S, o, t, f, q, dur, kuat, jenis = 'bandpass') { const n = S.k.createBufferSource(), b = S.k.createBiquadFilter(); n.buffer = S.desis; b.type = jenis; b.frequency.value = f; b.Q.value = q; n.connect(b); b.connect(meluruh(S, o, t, kuat, dur, 0.001)); n.start(t, Math.random()); n.stop(t + dur + 0.05); }
+const BUNYI = {
+  ketuk: (S, o, t) => { sentak(S, o, t, 1500, 1.2, 0.03, 0.22); denting(S, o, t, 420, 0.04, 0.05); },
+  ambil: (S, o, t) => { denting(S, o, t, 190, 0.09, 0.22, 'sine', 120); sentak(S, o, t, 2600, 2, 0.05, 0.22); denting(S, o, t + 0.015, 2750, 0.12, 0.03); },
+  letak: (S, o, t) => { denting(S, o, t, 130, 0.13, 0.4, 'sine', 75); sentak(S, o, t, 700, 0.8, 0.07, 0.35); denting(S, o, t + 0.01, 2100, 0.1, 0.025); },
+  logam: (S, o, t) => { sentak(S, o, t, 4200, 1.5, 0.02, 0.6); for (const [f, d, a] of [[2140, 0.16, 0.11], [3470, 0.11, 0.08], [5260, 0.07, 0.05], [880, 0.05, 0.1]]) denting(S, o, t, f, d, a); },
+  tumpul: (S, o, t) => { sentak(S, o, t, 900, 1, 0.045, 0.7); denting(S, o, t, 310, 0.07, 0.25, 'sine', 210); denting(S, o, t, 2140, 0.06, 0.03); },
+  klik: (S, o, t) => { sentak(S, o, t, 3300, 5, 0.018, 1.3); denting(S, o, t, 2500, 0.025, 0.12, 'triangle'); sentak(S, o, t + 0.028, 2100, 4, 0.014, 0.6); },
+  klikPas: (S, o, t) => { BUNYI.klik(S, o, t); denting(S, o, t + 0.03, 1318, 0.2, 0.1); },
+  kencang: (S, o, t) => { denting(S, o, t, 260, 0.05, 0.16, 'sawtooth', 190); sentak(S, o, t, 1100, 6, 0.04, 0.4); },
+  tahan: (S, o, t) => { denting(S, o, t, 170, 0.08, 0.35, 'sine', 120); sentak(S, o, t, 1300, 2, 0.03, 0.35); },
+  bilah: (S, o, t) => { sentak(S, o, t, 6200, 2.5, 0.09, 0.2); denting(S, o, t + 0.02, 4100, 0.14, 0.03); denting(S, o, t + 0.02, 6350, 0.09, 0.02); },
+  tepat: (S, o, t) => { for (const [i, f] of [659, 988, 1319].entries()) { denting(S, o, t + i * 0.09, f, 0.7, 0.16); denting(S, o, t + i * 0.09, f * 2.76, 0.2, 0.025); } },
+  kurang: (S, o, t) => { denting(S, o, t, 494, 0.35, 0.16, 'triangle'); denting(S, o, t + 0.13, 494, 0.4, 0.11, 'triangle'); },
+  salah: (S, o, t) => { denting(S, o, t, 330, 0.3, 0.17, 'triangle'); denting(S, o, t + 0.16, 247, 0.5, 0.17, 'triangle'); },
+};
+/* Penguat tiap bunyi, supaya kerasnya seimbang satu sama lain (diukur, bukan didengar) */
+const KUAT = { ketuk: 4, ambil: 5, letak: 3, logam: 5, tumpul: 4.5, klik: 7, klikPas: 4.5, kencang: 7, tahan: 4.5, bilah: 7, tepat: 0.9, kurang: 1.8, salah: 1.3 };
+function mainkan(S, nama, t, geser = 0, kuat = 1) {
+  const p = S.k.createStereoPanner(), g = S.k.createGain(); p.pan.value = jepit(geser, -0.7, 0.7); g.gain.value = kuat * KUAT[nama]; g.connect(p); p.connect(S.efek); if (!['klik', 'ketuk'].includes(nama)) p.connect(S.gema);
+  BUNYI[nama](S, g, t); setTimeout(() => p.disconnect(), 3000);
+}
+/* Rekap: tangga nada naik, makin tinggi nilainya makin panjang */
+function mainkanRekap(S, t, nilai) { const N = [392, 494, 587, 784, 988, 1175], n = 2 + Math.round(nilai / 25); for (let i = 0; i < n; i++) denting(S, S.efek, t + i * 0.12, N[i], 0.9, 0.13); denting(S, S.gema, t + n * 0.12, N[n - 1], 1.4, 0.1); }
+/* Musik: empat akor lambat, ditambah petikan jarang dari nada yang sama. Dijadwalkan sedikit di depan. */
+const AKOR = [[146.8, 220, 277.2, 370], [123.5, 185, 220, 293.7], [98, 196, 246.9, 370], [110, 220, 246.9, 329.6]], PETIK = [587.3, 659.3, 740, 880, 987.8];
+function jadwalMusik(S, M, sampai) {
+  while (M.nada < sampai) {
+    const t = M.nada, L = ATUR.suara.lamaAkor, a = AKOR[M.ke % 4];
+    for (const [i, f] of a.entries()) for (const s of [-1, 1]) {
+      const n = S.k.createOscillator(), b = S.k.createBiquadFilter(), g = S.k.createGain(), p = S.k.createStereoPanner(); n.type = 'triangle'; n.frequency.value = f; n.detune.value = s * 5; b.type = 'lowpass'; b.frequency.setValueAtTime(420, t); b.frequency.linearRampToValueAtTime(900, t + L * 0.5); b.frequency.linearRampToValueAtTime(420, t + L + 1.5);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(i ? 0.055 : 0.08, t + 2); g.gain.setValueAtTime(i ? 0.055 : 0.08, t + L - 0.5); g.gain.linearRampToValueAtTime(0, t + L + 1.5); p.pan.value = s * 0.4;
+      n.connect(b); b.connect(g); g.connect(p); p.connect(S.musik); n.start(t); n.stop(t + L + 1.6);
+    }
+    for (let i = 1; i < 6; i++) if (Math.random() < 0.55) { const w = t + i * L / 6, f = PETIK[acak(0, 4)]; denting(S, S.musik, w, f, 1.8, 0.05, 'sine', f, 0.008); denting(S, S.musik, w + 0.42, f, 1.4, 0.018, 'sine', f, 0.008); }
+    M.ke++; M.nada += L;
+  }
+}
+
+const pilihanSuara = () => { const s = ambilSimpanan(); return { suara: s.suara !== false, musik: s.musik !== false }; };
+/* Dipanggil dari tombol mulai, karena peramban hanya mengizinkan suara setelah ada ketukan */
+function siapkanSuara() {
+  if (!pilihanSuara().suara || suara.mati) return;
+  if (!suara.k) { try { Object.assign(suara, rakitSuara(new (window.AudioContext || window.webkitAudioContext)())); } catch (e) { suara.mati = true; return; } }
+  aturSuara();
+}
+function aturSuara() {
+  const k = suara.k; if (!k) return; const P = pilihanSuara();
+  const berhenti = !P.suara || document.hidden || main.jeda && main.mode === 'latihan';
+  if (berhenti) k.suspend(); else k.resume();
+  const m = P.musik && !main.kelas && main.mode !== 'menu'; suara.musikNyala = m; suara.musik.gain.setTargetAtTime(m ? ATUR.suara.musik : 0, k.currentTime, 0.6);
+}
+function bunyi(nama, titik, kuat = 1) {
+  if (suara.catat) suara.catat.push(nama); if (!suara.k || suara.k.state !== 'running') return;
+  mainkan(suara, nama, suara.k.currentTime, titik ? geserLayar(titik) : 0, kuat);
+  if (suara.musikNyala && ['tepat', 'kurang', 'salah'].includes(nama)) redamMusik(1.2);
+}
+function redamMusik(lama) { const g = suara.musik.gain, t = suara.k.currentTime; g.setTargetAtTime(ATUR.suara.musik * 0.3, t, 0.05); g.setTargetAtTime(ATUR.suara.musik, t + lama, 0.5); }
+const arahSuara = new THREE.Vector3(), geserLayar = p => arahSuara.set(...p).project(kamera).x * 0.6 || 0;
+/* Gesekan tiap alat: [tinggi nada, ketajaman, keras, kecepatan yang dianggap penuh] */
+const GESEK = { sorong: [1900, 1.4, 0.16, 60], mistar: [1200, 1.2, 0.13, 80], meteran: [2600, 1.3, 0.16, 350], mikro: [3200, 2, 0.10, 1.2], busur: [1700, 1.4, 0.10, 60], feeler: [4200, 1.8, 0.12, 30], dial: [700, 0.8, 0.12, 160] };
+const LUNAK = ['tebu', 'sampel', 'ruas'];
+/* Membaca keadaan alat tiap putaran dan membunyikan yang baru terjadi */
+function pantauSuara(dt) {
+  const K = main.K, S = suara; let kuat = 0;
+  if (K !== S.K) {
+    if (K && (!S.K || S.K.alat !== K.alat)) bunyi('ambil', RAK[K.alat]); else if (!K && S.K && main.mode !== 'menu' && S.no === main.ke) bunyi('letak', RAK[S.K.alat]);
+    Object.assign(S, { K, sentuh: K && K.sentuh, klik: 0, bilah: K && K.bilah, v: K ? (K.alat === 'mistar' ? K.geser : K.v) : 0, tekan: 0 });
+  } else if (K) {
+    const v = K.alat === 'mistar' ? K.geser : K.v, G = GESEK[K.alat], laju = Math.abs(v - S.v) / Math.max(dt, 0.001), p = alat3d[K.alat].g.position, t = [p.x, p.y, p.z];
+    if (K.bilah !== S.bilah) bunyi('bilah', t);
+    else { kuat = Math.min(1, laju / G[3]) ** 0.6 * G[2]; if (K.alat === 'feeler' && K.v > 0) kuat *= 2;
+      if (K.sentuh && !S.sentuh) { const q = titikSentuh(K)[0] || t; if (K.alat === 'feeler') { if (K.muat && tebalBilah(K) - K.L > 1e-6) bunyi('tahan', q); } else bunyi(!K.tanpaBenda && LUNAK.includes(SOAL[main.no].id) ? 'tumpul' : 'logam', q, jepit(0.35 + laju / G[3], 0.35, 1)); }
+      if (K.klik > S.klik) bunyi(K.klik === ATUR.mikro.klikPas ? 'klikPas' : 'klik', [p.x + ATUR.mikro.nol + K.v + 40, p.y, p.z]);
+      const n = K.alat === 'mikro' && K.muat ? Math.floor((K.L - K.v) * 100 + 0.01) : 0; if (n > S.tekan) bunyi('kencang', t); S.tekan = Math.max(0, n); }
+    Object.assign(S, { v, sentuh: K.sentuh, klik: K.klik, bilah: K.bilah });
+    if (S.k && kuat) { S.gesek.f.frequency.value = G[0] * (0.85 + 0.3 * Math.min(1, laju / G[3])); S.gesek.f.Q.value = G[1]; S.gesek.p.pan.value = jepit(geserLayar(t), -0.7, 0.7); }
+  }
+  S.no = main.ke;
+  if (!S.k || S.k.state !== 'running') return;
+  if (kuat !== S.kuat) { S.gesek.v.gain.setTargetAtTime(kuat, S.k.currentTime, kuat ? 0.02 : 0.05); S.kuat = kuat; }
+  if (S.musikNyala) { if (S.nada < S.k.currentTime) S.nada = S.k.currentTime + 0.1; jadwalMusik(S, S, S.k.currentTime + 1.5); }
+}
+function tulisSuara() { const P = pilihanSuara(); for (const b of document.querySelectorAll('[data-suara]')) { const n = b.dataset.suara; b.textContent = (n === 'suara' ? 'Suara' : 'Musik') + (P[n] ? ' nyala' : ' mati'); b.setAttribute('aria-pressed', P[n]); if (n === 'musik') b.disabled = !P.suara; } }
+function gantiSuara(n) { simpanan({ [n]: !pilihanSuara()[n] }); tulisSuara(); siapkanSuara(); aturSuara(); }
+function siapkanTombolSuara() {
+  el('bukaTentang').onclick = () => el('tentang').showModal(); el('tentang').onclick = e => { if (e.target === el('tentang')) el('tentang').close(); };
+  for (const b of document.querySelectorAll('[data-suara]')) b.onclick = () => gantiSuara(b.dataset.suara); tulisSuara();
+  document.addEventListener('visibilitychange', aturSuara);
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.closest('#gerak,#formulir') && !b.dataset.alat && !b.dataset.bagian) bunyi('ketuk'); });
+  addEventListener('pointerdown', () => { if (suara.k && suara.k.state !== 'running') aturSuara(); });
+}
+
 /* Mulai setelah tulisan "menyiapkan" sempat tampil */
 function buka() {
-  try { siapkanTampilan(); siapkanKendali(); keMenu(); siapkanKelas(); } catch (e) { console.error(e); el('muat').textContent = 'Game ini tidak bisa dibuka di perangkat ini. Coba perbarui peramban, atau pakai Chrome atau Firefox terbaru.'; return; }
+  try { siapkanTampilan(); siapkanKendali(); keMenu(); siapkanKelas(); siapkanTombolSuara(); } catch (e) { console.error(e); el('muat').textContent = 'Game ini tidak bisa dibuka di perangkat ini. Coba perbarui peramban, atau pakai Chrome atau Firefox terbaru.'; return; }
   el('kanvas').addEventListener('webglcontextlost', () => { el('muat').textContent = 'Gambar terhenti karena perangkat kehabisan memori. Muat ulang halaman ini.'; el('muat').hidden = false; });
   el('muat').hidden = true; Object.assign(bidik, tuju); requestAnimationFrame(putaran);
   // Buka dengan akhiran #uji untuk memeriksa lewat konsol.
-  if (location.hash === '#uji') window.UJI = { main, kelas, susunSoal, periksaNol, catatNol, mulaiPandu, kenali, PANDU, jeda, paketHasil, mulaiMain, keMenu, ATUR, ALAT, SOAL, kaca, keadaanBaru, bacaDial, gantiBilah, gerakkan, ratchet, nilaiJawaban, info: () => gambar.info, dunia: () => dunia, waktu: () => waktuTekstur, efek, lahir, efekSentuh, efekTepat, titikSentuh, gambarEfek, mutu, benda: () => benda, pilihAlat, mulaiSoal, segar: () => kotor = true };
+  if (location.hash === '#uji') window.UJI = { suara, rakitSuara, mainkan, mainkanRekap, jadwalMusik, BUNYI, GESEK, main, kelas, susunSoal, periksaNol, catatNol, mulaiPandu, kenali, PANDU, jeda, paketHasil, mulaiMain, keMenu, ATUR, ALAT, SOAL, kaca, keadaanBaru, bacaDial, gantiBilah, gerakkan, ratchet, nilaiJawaban, info: () => gambar.info, dunia: () => dunia, waktu: () => waktuTekstur, efek, lahir, efekSentuh, efekTepat, titikSentuh, gambarEfek, mutu, benda: () => benda, pilihAlat, mulaiSoal, segar: () => kotor = true };
 }
 requestAnimationFrame(() => setTimeout(buka, 30));
 
